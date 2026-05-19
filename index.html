@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esra & Ömer — Düğün Davetiyesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bur: #8B1A1A;
+    --bur2: #a82626;
+    --cream: #ffffff;
+    --soft: #fdf8f4;
+    --ink: #1e1212;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--soft);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* Petals */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal { position: absolute; border-radius: 50% 0 50% 0; background: var(--bur); opacity: 0; animation: fall linear infinite; }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: .1; }
+    100% { transform: translateY(110vh) rotate(400deg); opacity: 0; }
+  }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 14px 70px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    box-shadow: 0 16px 60px rgba(139,26,26,.14), 0 4px 20px rgba(139,26,26,.07);
+    overflow: hidden;
+    animation: fadeIn 1s ease both;
+  }
+
+  /* ── PHOTO ── */
+  .photo { width: 100%; line-height: 0; }
+  .photo img { width: 100%; height: auto; display: block; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 36px 40px 32px;
+    border-bottom: 1px solid rgba(139,26,26,.12);
+    opacity: 0;
+  }
+  .section:last-child { border-bottom: none; }
+  .section.vis { animation: fadeUp .9s ease both; }
+
+  @media(max-width: 500px) {
+    .section { padding: 28px 22px 24px; }
+  }
+
+  /* ── EVENT HEADER ── */
+  .ev-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .ev-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--bur);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 20px;
+  }
+  .ev-title-block {}
+  .ev-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 44px;
+    color: var(--bur);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .ev-datetime {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--bur2);
+    font-weight: 600;
+  }
+
+  /* ── COUNTDOWN ── */
+  .cdown-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bur);
+    opacity: .7;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .cdown-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .cbox {
+    flex: 1;
+    background: var(--bur);
+    color: #fff;
+    padding: 12px 6px 10px;
+    text-align: center;
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(139,26,26,.22);
+  }
+  .cnum {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 600;
+    line-height: 1;
+    display: block;
+  }
+  .clbl {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .8;
+    margin-top: 5px;
+    display: block;
+  }
+
+  /* ── VENUE INFO ── */
+  .venue-info {
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 20px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(139,26,26,.3);
+  }
+
+  /* ── MAP BUTTON ── */
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bur);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 600;
+    transition: all .25s ease;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(139,26,26,.25);
+  }
+  .map-btn:hover {
+    background: var(--bur2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139,26,26,.3);
+  }
+  .map-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+  /* ── MAP FRAME ── */
+  .map-frame {
+    border: 1.5px solid rgba(139,26,26,.25);
+    border-radius: 4px;
+    overflow: hidden;
+    height: 220px;
+    position: relative;
+  }
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  .footer-section {
+    padding: 32px 40px;
+    text-align: center;
+    opacity: 0;
+  }
+  .footer-section.vis { animation: fadeUp .9s ease both; }
+  .footer-text {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--bur);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--bur);
+    opacity: .45;
+  }
+
+  @keyframes fadeUp  { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+</style>
+</head>
+<body>
+
+<div class="petals" id="ptl"></div>
+
+<div class="wrap">
+<div class="card">
+
+  <!-- Photo (full invitation image without QR) -->
+  <div class="photo">
+    <img src="invitation_main.png" alt="Esra ve Ömer Düğün Davetiyesi">
+  </div>
+
+  <!-- ═══ NİKAH ═══ -->
+  <div class="section" id="s1">
+    <div class="ev-header">
+      <div class="ev-icon">♥</div>
+      <div class="ev-title-block">
+        <div class="ev-name">Nikah</div>
+        <div class="ev-datetime">16 AĞUSTOS 2026 · PAZAR · 15.00</div>
+      </div>
+    </div>
+
+    <div class="cdown-label">Nikaha kalan süre</div>
+    <div class="cdown-row">
+      <div class="cbox"><span class="cnum" id="n-d">--</span><span class="clbl">Gün</span></div>
+      <div class="cbox"><span class="cnum" id="n-h">--</span><span class="clbl">Saat</span></div>
+      <div class="cbox"><span class="cnum" id="n-m">--</span><span class="clbl">Dakika</span></div>
+      <div class="cbox"><span class="cnum" id="n-s">--</span><span class="clbl">Saniye</span></div>
+    </div>
+
+    <div class="venue-info">
+      Büyükçekmece Belediyesi Evlendirme Dairesi<br>
+      Pınartepe, Orhangazi Cd. No:27<br>
+      Büyükçekmece / İstanbul
+    </div>
+
+    <a class="map-btn" href="https://maps.google.com/?q=Büyükçekmece+Belediyesi+Evlendirme+Dairesi+Pinartepe+Orhangazi+Buyukcekmece+Istanbul" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Google Maps'te Aç
+    </a>
+
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Büyükçekmece+Belediyesi+Evlendirme+Dairesi,+Orhangazi+Cd.+No:27,+Büyükçekmece&output=embed&z=15"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ═══ DÜĞÜN ═══ -->
+  <div class="section" id="s2">
+    <div class="ev-header">
+      <div class="ev-icon">♡</div>
+      <div class="ev-title-block">
+        <div class="ev-name">Düğün</div>
+        <div class="ev-datetime">23 AĞUSTOS 2026 · PAZAR · 19.00</div>
+      </div>
+    </div>
+
+    <div class="cdown-label">Düğüne kalan süre</div>
+    <div class="cdown-row">
+      <div class="cbox"><span class="cnum" id="d-d">--</span><span class="clbl">Gün</span></div>
+      <div class="cbox"><span class="cnum" id="d-h">--</span><span class="clbl">Saat</span></div>
+      <div class="cbox"><span class="cnum" id="d-m">--</span><span class="clbl">Dakika</span></div>
+      <div class="cbox"><span class="cnum" id="d-s">--</span><span class="clbl">Saniye</span></div>
+    </div>
+
+    <div class="venue-info">
+      Yay Grand Otel<br>
+      Diyarbakır Yolu Üzeri 1. Km<br>
+      Artuklu / MARDİN
+    </div>
+
+    <a class="map-btn" href="https://maps.google.com/?q=Yay+Grand+Otel+Artuklu+Mardin" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Google Maps'te Aç
+    </a>
+
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Yay+Grand+Otel,+Artuklu,+Mardin&output=embed&z=15"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer-section" id="s3">
+    <div class="footer-text">Varlığınız bizim için en güzel hediye. ♥</div>
+    <div class="footer-sub">Esra &amp; Ömer · 2026</div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  // Petals
+  const c = document.getElementById('ptl');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random()*100}vw;width:${5+Math.random()*6}px;height:${7+Math.random()*8}px;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*20}s`;
+    c.appendChild(p);
+  }
+
+  // Countdowns
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateCountdown(target, ids) {
+    const diff = new Date(target) - new Date();
+    if (diff <= 0) {
+      ids.forEach(id => document.getElementById(id).textContent = '0');
+      return;
+    }
+    const [d, h, m, s] = ids;
+    document.getElementById(d).textContent = Math.floor(diff / 86400000);
+    document.getElementById(h).textContent = pad(Math.floor(diff % 86400000 / 3600000));
+    document.getElementById(m).textContent = pad(Math.floor(diff % 3600000 / 60000));
+    document.getElementById(s).textContent = pad(Math.floor(diff % 60000 / 1000));
+  }
+
+  function tick() {
+    updateCountdown('2026-08-16T15:00:00', ['n-d','n-h','n-m','n-s']);
+    updateCountdown('2026-08-23T19:00:00', ['d-d','d-h','d-m','d-s']);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.animationDelay = (i * 0.1) + 's';
+        e.target.classList.add('vis');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section, .footer-section').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
